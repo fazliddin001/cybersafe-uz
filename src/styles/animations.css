@@ -1,0 +1,153 @@
+/* ============================================================
+   CyberSafe-UZ — Animation Utilities
+   GPU-accelerated (transform + opacity only).
+   Respects prefers-reduced-motion.
+   ============================================================ */
+
+/* ---------- Glass Card 3D ---------- */
+.glass-card-3d {
+  background: rgba(10, 22, 40, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(31, 214, 255, 0.12);
+  border-radius: 16px;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.3s ease;
+}
+
+.glass-card-3d:hover {
+  box-shadow:
+    0 0 0 1px rgba(31, 214, 255, 0.25),
+    0 20px 60px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* ---------- Pulse Glow ---------- */
+@keyframes pulse-glow-cyan {
+  0%, 100% { box-shadow: 0 0 12px rgba(31, 214, 255, 0.2); }
+  50% { box-shadow: 0 0 32px rgba(31, 214, 255, 0.6), 0 0 64px rgba(31, 214, 255, 0.2); }
+}
+
+@keyframes pulse-glow-green {
+  0%, 100% { box-shadow: 0 0 12px rgba(0, 255, 157, 0.2); }
+  50% { box-shadow: 0 0 32px rgba(0, 255, 157, 0.6), 0 0 64px rgba(0, 255, 157, 0.2); }
+}
+
+@keyframes pulse-glow-red {
+  0%, 100% { box-shadow: 0 0 12px rgba(255, 77, 94, 0.3); }
+  50% { box-shadow: 0 0 32px rgba(255, 77, 94, 0.7), 0 0 64px rgba(255, 77, 94, 0.3); }
+}
+
+.pulse-glow { animation: pulse-glow-cyan 2s ease-in-out infinite; }
+.pulse-glow-green { animation: pulse-glow-green 2s ease-in-out infinite; }
+.pulse-glow-red { animation: pulse-glow-red 1.5s ease-in-out infinite; }
+
+/* ---------- Scan Line ---------- */
+@keyframes scan-h {
+  0% { transform: translateX(-100%); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateX(200%); opacity: 0; }
+}
+
+@keyframes scan-v {
+  0% { transform: translateY(-100%); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(200%); opacity: 0; }
+}
+
+.scan-line-h {
+  position: relative;
+  overflow: hidden;
+}
+.scan-line-h::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #1FD6FF, transparent);
+  animation: scan-h 2.5s ease-in-out infinite;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.scan-line-v {
+  position: relative;
+  overflow: hidden;
+}
+.scan-line-v::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg, transparent, #1FD6FF, transparent);
+  animation: scan-v 2.5s ease-in-out infinite;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* ---------- Shimmer ---------- */
+@keyframes shimmer-slide {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255,255,255,0) 0%,
+    rgba(31, 214, 255, 0.12) 50%,
+    rgba(255,255,255,0) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer-slide 2s linear infinite;
+}
+
+/* ---------- Fade In Up ---------- */
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in-up {
+  animation: fade-in-up 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ---------- Scale In ---------- */
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.scale-in {
+  animation: scale-in 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ---------- Slide Right ---------- */
+@keyframes slide-right {
+  from { opacity: 0; transform: translateX(-24px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.slide-right {
+  animation: slide-right 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ---------- Reduced Motion Overrides ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .pulse-glow,
+  .pulse-glow-green,
+  .pulse-glow-red,
+  .scan-line-h::after,
+  .scan-line-v::after,
+  .shimmer,
+  .fade-in-up,
+  .scale-in,
+  .slide-right {
+    animation: none !important;
+    transition: none !important;
+  }
+}

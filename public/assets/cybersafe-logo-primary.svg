@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="100%" height="100%">
+  <defs>
+    <!-- Background Gradient -->
+    <radialGradient id="bg-glow" cx="30%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#1FD6FF" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#030712" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Shield Inner Gradient -->
+    <linearGradient id="shield-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1FD6FF" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="#00FF9D" stop-opacity="0.05" />
+    </linearGradient>
+
+    <!-- Neon Glow Filters -->
+    <filter id="neon-glow-blue" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4" result="blur1" />
+      <feGaussianBlur stdDeviation="12" result="blur2" />
+      <feGaussianBlur stdDeviation="24" result="blur3" />
+      <feMerge>
+        <feMergeNode in="blur3" />
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="neon-glow-green" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3" result="blur1" />
+      <feGaussianBlur stdDeviation="8" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <!-- Text Drop Shadow -->
+    <filter id="text-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#000000" flood-opacity="0.6" />
+      <feDropShadow dx="0" dy="0" stdDeviation="15" flood-color="#1FD6FF" flood-opacity="0.15" />
+    </filter>
+
+    <!-- Monogram Shadow -->
+    <filter id="monogram-shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#030712" flood-opacity="0.8" />
+    </filter>
+
+    <!-- Dot Pattern -->
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#6E8399" fill-opacity="0.15" />
+    </pattern>
+
+    <!-- Vignette Overlay -->
+    <radialGradient id="vignette" cx="50%" cy="50%" r="75%">
+      <stop offset="60%" stop-color="#030712" stop-opacity="0" />
+      <stop offset="100%" stop-color="#030712" stop-opacity="0.9" />
+    </radialGradient>
+  </defs>
+
+  <!-- Base Background -->
+  <rect width="100%" height="100%" fill="#030712" />
+  
+  <!-- Atmospheric Background Elements -->
+  <rect width="100%" height="100%" fill="url(#dots)" />
+  <rect width="100%" height="100%" fill="url(#bg-glow)" />
+
+  <!-- Precision Grid Lines -->
+  <g stroke="#1FD6FF" stroke-opacity="0.07" stroke-width="1">
+    <line x1="0" y1="190" x2="800" y2="190" />
+    <line x1="215" y1="0" x2="215" y2="400" />
+  </g>
+
+  <!-- Corner Crosshairs for Tech Aesthetic -->
+  <g stroke="#1FD6FF" stroke-opacity="0.4" stroke-width="1.5" stroke-linecap="round">
+    <!-- Top Left -->
+    <path d="M 145 130 L 155 130 M 150 125 L 150 135" />
+    <!-- Top Right -->
+    <path d="M 275 130 L 285 130 M 280 125 L 280 135" />
+    <!-- Bottom Center -->
+    <path d="M 210 260 L 220 260 M 215 255 L 215 265" />
+  </g>
+
+  <!-- ========================================== -->
+  <!-- LEFT SIDE: LOGO MARK (SHIELD & MONOGRAM)   -->
+  <!-- ========================================== -->
+  <g id="logo-mark">
+    <!-- Shield Outer Glow (Blurred) -->
+    <path d="M 165 120 L 265 120 L 275 130 L 275 190 L 215 260 L 155 190 L 155 130 Z" 
+          fill="none" 
+          stroke="#1FD6FF" 
+          stroke-width="4" 
+          stroke-linejoin="round" 
+          filter="url(#neon-glow-blue)" 
+          opacity="0.7" />
+
+    <!-- Shield Core (Crisp) -->
+    <path d="M 165 120 L 265 120 L 275 130 L 275 190 L 215 260 L 155 190 L 155 130 Z" 
+          fill="url(#shield-fill)" 
+          stroke="#1FD6FF" 
+          stroke-width="2.5" 
+          stroke-linejoin="round" />
+
+    <!-- Monogram "CS" -->
+    <g filter="url(#monogram-shadow)" fill="none" stroke="#EAF6FF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+      <!-- 'C' - Curves on the left -->
+      <path d="M 211 160 L 196 160 A 20 20 0 0 0 196 200 L 211 200" />
+      
+      <!-- 'S' - Flows on the right -->
+      <path d="M 246 160 L 231 160 A 10 10 0 0 0 231 180 L 241 180 A 10 10 0 0 1 241 200 L 221 200" />
+    </g>
+
+    <!-- Verification Checkmark -->
+    <path d="M 206 225 L 212 231 L 224 217" 
+          fill="none" 
+          stroke="#00FF9D" 
+          stroke-width="4" 
+          stroke-linecap="round" 
+          stroke-linejoin="round" 
+          filter="url(#neon-glow-green)" />
+          
+    <path d="M 206 225 L 212 231 L 224 217" 
+          fill="none" 
+          stroke="#FFFFFF" 
+          stroke-width="1.5" 
+          stroke-linecap="round" 
+          stroke-linejoin="round" 
+          opacity="0.8" />
+  </g>
+
+  <!-- ========================================== -->
+  <!-- RIGHT SIDE: WORDMARK & SUBTEXT             -->
+  <!-- ========================================== -->
+  <g id="typography" filter="url(#text-shadow)">
+    <!-- Main Wordmark -->
+    <text x="325" y="214" 
+          font-family="'Montserrat', 'Plus Jakarta Sans', 'Clash Display', 'Inter', system-ui, -apple-system, sans-serif" 
+          font-size="68" 
+          font-weight="800" 
+          letter-spacing="-1.5" 
+          text-rendering="geometricPrecision">
+      <tspan fill="#1FD6FF">Cyber</tspan><tspan fill="#00FF9D">Safe</tspan>
+    </text>
+
+    <!-- Subtext -->
+    <text x="330" y="248" 
+          font-family="'Inter', 'Montserrat', system-ui, -apple-system, sans-serif" 
+          font-size="18" 
+          font-weight="600" 
+          fill="#6E8399" 
+          letter-spacing="8" 
+          text-rendering="geometricPrecision">
+      -UZ
+    </text>
+  </g>
+
+  <!-- Foreground Vignette Overlay -->
+  <rect width="100%" height="100%" fill="url(#vignette)" pointer-events="none" />
+</svg>

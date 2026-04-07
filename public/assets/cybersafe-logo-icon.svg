@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <!-- Gradients -->
+    <linearGradient id="shield-fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1FD6FF" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#1FD6FF" stop-opacity="0.0" />
+    </linearGradient>
+
+    <radialGradient id="ambient-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1FD6FF" stop-opacity="0.15" />
+      <stop offset="100%" stop-color="#1FD6FF" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Filters -->
+    <filter id="glow-blue" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6" result="blur1" />
+      <feGaussianBlur stdDeviation="12" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="glow-green" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="blur1" />
+      <feGaussianBlur stdDeviation="8" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <!-- Clip Paths for Monogram Interlock -->
+    <clipPath id="bottom-half">
+      <rect x="0" y="110" width="256" height="146" />
+    </clipPath>
+  </defs>
+
+  <!-- Deep Black Background -->
+  <rect width="256" height="256" fill="#030712" />
+
+  <!-- Ambient Background Glow -->
+  <circle cx="128" cy="128" r="110" fill="url(#ambient-glow)" />
+
+  <!-- Shield Base (Fill and Stroke) -->
+  <path d="M 128 36 L 56 64 L 56 136 C 56 184 84 216 128 232 C 172 216 200 184 200 136 L 200 64 Z"
+        fill="url(#shield-fill)"
+        stroke="#1FD6FF"
+        stroke-width="2"
+        stroke-linejoin="round" />
+
+  <!-- Shield Glow Overlay -->
+  <path d="M 128 36 L 56 64 L 56 136 C 56 184 84 216 128 232 C 172 216 200 184 200 136 L 200 64 Z"
+        fill="none"
+        stroke="#1FD6FF"
+        stroke-width="2"
+        stroke-linejoin="round"
+        filter="url(#glow-blue)"
+        opacity="0.6" />
+
+  <!-- Tiny Circuit Line Detail (Left Side) -->
+  <g stroke="#1FD6FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <!-- Top Trace -->
+    <circle cx="32" cy="84" r="2.5" fill="#1FD6FF" stroke="none" />
+    <path d="M 32 84 L 40 92 L 40 108 L 48 116" />
+    <circle cx="48" cy="116" r="2.5" fill="#1FD6FF" stroke="none" />
+
+    <!-- Bottom Trace -->
+    <circle cx="24" cy="104" r="2.5" fill="#1FD6FF" stroke="none" />
+    <path d="M 24 104 L 32 104 L 36 108 L 36 124 L 44 132" />
+    <circle cx="44" cy="132" r="2.5" fill="#1FD6FF" stroke="none" />
+  </g>
+
+  <!-- Bold Interlocked CS Monogram -->
+  <g stroke-linecap="round" fill="none">
+    <!-- Layer 1: C Base -->
+    <path d="M 140 76 A 40 40 0 1 0 140 144" 
+          stroke="#EAF6FF" 
+          stroke-width="12" />
+
+    <!-- Layer 2: S Cutout (Creates gap in C at the top) -->
+    <path d="M 164 78 C 164 62, 128 62, 128 84 C 128 106, 164 114, 164 136 C 164 158, 128 158, 128 142" 
+          stroke="#030712" 
+          stroke-width="20" />
+
+    <!-- Layer 3: S Base -->
+    <path d="M 164 78 C 164 62, 128 62, 128 84 C 128 106, 164 114, 164 136 C 164 158, 128 158, 128 142" 
+          stroke="#EAF6FF" 
+          stroke-width="12" />
+
+    <!-- Layer 4: C Cutout Bottom (Creates gap in S at the bottom) -->
+    <path d="M 140 76 A 40 40 0 1 0 140 144" 
+          stroke="#030712" 
+          stroke-width="20" 
+          clip-path="url(#bottom-half)" />
+
+    <!-- Layer 5: C Base Bottom (Brings C over S at the bottom) -->
+    <path d="M 140 76 A 40 40 0 1 0 140 144" 
+          stroke="#EAF6FF" 
+          stroke-width="12" 
+          clip-path="url(#bottom-half)" />
+  </g>
+
+  <!-- Neon Green Checkmark -->
+  <g>
+    <!-- Checkmark Glow -->
+    <path d="M 114 192 L 124 202 L 142 184"
+          fill="none"
+          stroke="#00FF9D"
+          stroke-width="4"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          filter="url(#glow-green)" />
+          
+    <!-- Checkmark Core -->
+    <path d="M 114 192 L 124 202 L 142 184"
+          fill="none"
+          stroke="#EAF6FF"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round" />
+  </g>
+</svg>

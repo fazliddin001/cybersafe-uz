@@ -1,0 +1,123 @@
+/* ============================================================
+   CyberSafe-UZ — Global 3D & Motion Design System
+   Dark-mode only. GPU-accelerated transforms only.
+   Respects prefers-reduced-motion for accessibility.
+   ============================================================ */
+
+/* ---------- CSS Variables ---------- */
+:root {
+  --perspective-near: 800px;
+  --perspective-mid: 1200px;
+  --perspective-far: 2000px;
+
+  --glow-cyan: rgba(31, 214, 255, 0.5);
+  --glow-green: rgba(0, 255, 157, 0.5);
+  --glow-red: rgba(255, 77, 94, 0.5);
+  --glow-gold: rgba(255, 200, 87, 0.5);
+
+  --transition-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-snappy: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ---------- 3D Card Utility ---------- */
+.card-3d {
+  transform-style: preserve-3d;
+  perspective: var(--perspective-mid);
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+/* ---------- Neon Glow Utilities ---------- */
+.glow-neon {
+  box-shadow:
+    0 0 12px var(--glow-cyan),
+    0 0 32px rgba(31, 214, 255, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.glow-neon-green {
+  box-shadow:
+    0 0 12px var(--glow-green),
+    0 0 32px rgba(0, 255, 157, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.glow-neon-red {
+  box-shadow:
+    0 0 12px var(--glow-red),
+    0 0 32px rgba(255, 77, 94, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* ---------- Tilt on Hover (CSS-only fallback) ---------- */
+@media (hover: hover) {
+  .tilt-on-hover {
+    transition: transform 0.3s var(--transition-smooth), box-shadow 0.3s ease;
+  }
+  .tilt-on-hover:hover {
+    transform: perspective(var(--perspective-mid)) rotateX(-2deg) rotateY(2deg) scale(1.02);
+    box-shadow:
+      0 0 0 1px rgba(31, 214, 255, 0.25),
+      0 20px 60px rgba(0, 0, 0, 0.5);
+  }
+}
+
+/* ---------- Smooth Transition Utility ---------- */
+.smooth-transition {
+  transition: all 0.35s var(--transition-smooth);
+  will-change: transform, opacity;
+}
+
+/* ---------- Glassmorphism Utility ---------- */
+.glass-panel {
+  background: rgba(10, 22, 40, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(31, 214, 255, 0.12);
+}
+
+/* ---------- Neon Float Keyframe (used by NeonGlowContainer) ---------- */
+@keyframes neon-float {
+  0%, 100% { transform: translateY(0px) scale(1); opacity: 0.8; }
+  33% { transform: translateY(-20px) scale(1.05); opacity: 1; }
+  66% { transform: translateY(10px) scale(0.97); opacity: 0.6; }
+}
+
+/* ---------- Scan Line Keyframe ---------- */
+@keyframes scan-line-h {
+  0% { transform: translateX(-100%); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateX(100%); opacity: 0; }
+}
+
+.scan-line::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #1FD6FF, transparent);
+  animation: scan-line-h 2.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* ---------- Reduced Motion Overrides ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .card-3d,
+  .tilt-on-hover,
+  .smooth-transition {
+    transform: none !important;
+    animation: none !important;
+    transition: opacity 0.2s ease !important;
+  }
+
+  .scan-line::after {
+    animation: none !important;
+  }
+
+  @keyframes neon-float {
+    0%, 100% { transform: none; }
+  }
+}
