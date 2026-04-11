@@ -10,15 +10,17 @@ import { PresentationProvider } from '@/components/Admin/PresentationMode';
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
+  maximumScale: 1,
+  userScalable: false,
+  viewportFit: 'cover',
 };
 
 export const metadata: Metadata = {
-  title: 'CyberSafe-UZ — Scam va Phishing\'dan Himoya',
-  description: 'CyberSafe-UZ O\'zbekiston foydalanuvchilarini soxta qo\'ng\'iroqlar, phishing hujumlari va bank nomidan firibgarlikdan AI yordamida himoya qiladi.',
+  title: "CyberSafe-UZ — Scam va Phishing'dan Himoya",
+  description:
+    "CyberSafe-UZ O'zbekiston foydalanuvchilarini soxta qo'ng'iroqlar, phishing hujumlari va bank nomidan firibgarlikdan AI yordamida himoya qiladi.",
   icons: {
-    icon: [
-      { url: '/favicon.ico', type: 'image/x-icon' }
-    ],
+    icon: [{ url: '/favicon.ico', type: 'image/x-icon' }],
   },
 };
 
@@ -32,12 +34,10 @@ export default function RootLayout({
       <body className="antialiased">
         <ErrorBoundary>
           <PresentationProvider>
-            <SmoothPageTransition>
-              {children}
-            </SmoothPageTransition>
+            <SmoothPageTransition>{children}</SmoothPageTransition>
           </PresentationProvider>
         </ErrorBoundary>
-</body>
+      </body>
     </html>
   );
 }
