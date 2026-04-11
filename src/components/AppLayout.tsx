@@ -45,7 +45,10 @@ export default function AppLayout({ children }: AppLayoutProps) {
   const mainTopOffset = isOnline ? 'mt-16' : 'mt-[92px]';
 
   return (
-    <div className="min-h-screen" style={{ background: 'linear-gradient(180deg, #030712 0%, #07111F 50%, #0A1628 100%)' }}>
+    <div
+      className="min-h-screen min-h-dvh overflow-x-hidden"
+      style={{ background: 'linear-gradient(180deg, #030712 0%, #07111F 50%, #0A1628 100%)' }}
+    >
       <AppTopbar
         onOpenSearch={openSearch}
         onOpenNotifications={openNotifications}
@@ -59,14 +62,25 @@ export default function AppLayout({ children }: AppLayoutProps) {
       />
       <div className="flex">
         <Sidebar />
-        <main className={`flex-1 lg:ml-64 ${mainTopOffset} pb-28 lg:pb-0`}>
-          <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 2xl:px-16 py-6 lg:py-8">
+        {/* 
+          On mobile: no left margin (sidebar is hidden), bottom padding for the floating handle area.
+          On desktop (lg+): left margin for sidebar, no bottom padding needed.
+          pb-20 on mobile = safe space so content isn't hidden behind floating handle / any bottom element
+        */}
+        <main
+          className={`flex-1 w-full min-w-0 lg:ml-64 ${mainTopOffset} pb-20 lg:pb-8`}
+          style={{
+            /* Extra bottom padding to account for iOS home bar */
+            paddingBottom: 'max(env(safe-area-inset-bottom, 0px), 80px)',
+          }}
+        >
+          <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 2xl:px-16 py-5 lg:py-8">
             {children}
           </div>
         </main>
       </div>
 
-      {/* Mobile Bottom Navigation — reads from nav store internally */}
+      {/* Mobile Navigation (floating handle + drawer) */}
       <MobileBottomNav />
 
       {/* Shared modals/drawers */}
